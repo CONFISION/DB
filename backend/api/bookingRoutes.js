@@ -8,7 +8,27 @@ const router = express.Router();
 // 获取所有预约
 router.get('/', async (req, res) => {
     try {
-        const bookings = await Booking.findAll();
+        const Course = require('../models/Course');
+        const Trainer = require('../models/Trainer');
+        const Member = require('../models/Member');
+        const bookings = await Booking.findAll({
+            include: [
+                {
+                    model: Course,
+                    as: 'course',
+                    include: [
+                        {
+                            model: Trainer,
+                            as: 'trainer'
+                        }
+                    ]
+                },
+                {
+                    model: Member,
+                    as: 'member'
+                }
+            ]
+        });
         res.json(bookings);
     } catch (error) {
         res.status(500).json({ error: error.message });
@@ -18,7 +38,27 @@ router.get('/', async (req, res) => {
 // 根据ID获取预约
 router.get('/:id', async (req, res) => {
     try {
-        const booking = await Booking.findByPk(req.params.id);
+        const Course = require('../models/Course');
+        const Trainer = require('../models/Trainer');
+        const Member = require('../models/Member');
+        const booking = await Booking.findByPk(req.params.id, {
+            include: [
+                {
+                    model: Course,
+                    as: 'course',
+                    include: [
+                        {
+                            model: Trainer,
+                            as: 'trainer'
+                        }
+                    ]
+                },
+                {
+                    model: Member,
+                    as: 'member'
+                }
+            ]
+        });
         if (!booking) {
             return res.status(404).json({ error: 'Booking not found' });
         }

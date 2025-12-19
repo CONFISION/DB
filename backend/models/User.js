@@ -36,4 +36,9 @@ const User = db.define('User', {
     updatedAt: 'updated_at'
 });
 
+// 定义关联
+User.associate = (models) => {
+    User.belongsTo(models.Member, { foreignKey: 'member_id', as: 'member' });
+};
+
 module.exports = User;

@@ -39,4 +39,10 @@ const Course = db.define('Course', {
     updatedAt: 'updated_at'
 });
 
+// 定义关联
+Course.associate = (models) => {
+    Course.belongsTo(models.Trainer, { foreignKey: 'trainer_id', as: 'trainer' });
+    Course.hasMany(models.Booking, { foreignKey: 'course_id', as: 'bookings' });
+};
+
 module.exports = Course;

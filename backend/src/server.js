@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const db = require('../config/dbConfig'); // 引入数据库配置
+const { db, Member, Trainer, Course, Booking, User } = require('../config/models'); // 引入数据库配置和模型
 
 // 首先测试数据库连接，然后再加载路由
 const app = express();

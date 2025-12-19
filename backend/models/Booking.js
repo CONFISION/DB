@@ -38,4 +38,10 @@ const Booking = db.define('Booking', {
     updatedAt: 'updated_at'
 });
 
+// 定义关联
+Booking.associate = (models) => {
+    Booking.belongsTo(models.Member, { foreignKey: 'member_id', as: 'member' });
+    Booking.belongsTo(models.Course, { foreignKey: 'course_id', as: 'course' });
+};
+
 module.exports = Booking;

@@ -46,4 +46,10 @@ const Member = db.define('Member', {
     updatedAt: 'updated_at'
 });
 
+// 定义关联
+Member.associate = (models) => {
+    Member.hasMany(models.Booking, { foreignKey: 'member_id', as: 'bookings' });
+    Member.hasOne(models.User, { foreignKey: 'member_id', as: 'user' });
+};
+
 module.exports = Member;

@@ -38,4 +38,9 @@ const Trainer = db.define('Trainer', {
     updatedAt: 'updated_at'
 });
 
+// 定义关联
+Trainer.associate = (models) => {
+    Trainer.hasMany(models.Course, { foreignKey: 'trainer_id', as: 'courses' });
+};
+
 module.exports = Trainer;
