@@ -1,0 +1,8 @@
+.vscode
+temp_hash.js
+frontend/node_modules
+frontend/package-lock.json
+backend/node_modules
+backend/package
+backend/.env
+backend/temp_hash.js
