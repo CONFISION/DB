@@ -19,7 +19,7 @@ const TrainerList = () => {
 
   const fetchTrainers = async () => {
     try {
-      const response = await axios.get('/api/trainers');
+      const response = await axios.get('http://localhost:3020/api/trainers');
       setTrainers(response.data);
     } catch (error) {
       console.error('Error fetching trainers:', error);
@@ -38,10 +38,10 @@ const TrainerList = () => {
     try {
       if (formData.id) {
         // 更新教练
-        await axios.put(`/api/trainers/${formData.id}`, formData);
+        await axios.put(`http://localhost:3020/api/trainers/${formData.id}`, formData);
       } else {
         // 创建新教练
-        await axios.post('/api/trainers', formData);
+        await axios.post('http://localhost:3020/api/trainers', formData);
       }
       fetchTrainers();
       setFormData({
@@ -66,7 +66,7 @@ const TrainerList = () => {
   const handleDelete = async (id) => {
     if (window.confirm('确定要删除这个教练吗？')) {
       try {
-        await axios.delete(`/api/trainers/${id}`);
+        await axios.delete(`http://localhost:3020/api/trainers/${id}`);
         fetchTrainers();
       } catch (error) {
         console.error('Error deleting trainer:', error);

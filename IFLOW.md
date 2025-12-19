@@ -2,7 +2,7 @@
 
 ## 项目概述
 
-这是一个基于 React 和 Node.js 的健身会员管理系统，用于管理健身房的会员、教练、课程和预约。系统采用前后端分离架构，后端使用 Node.js + Express + MySQL + Sequelize，前端使用 React + Material UI。
+这是一个基于 React 和 Node.js 的健身会员管理系统，用于管理健身房的会员、教练、课程和预约。系统采用前后端分离架构，后端使用 Node.js + Express + MySQL + Sequelize，前端使用 React + Bootstrap。
 
 ### 主要功能
 - **会员管理**：添加、编辑、删除和查看会员信息，包括会员类型、到期时间等
@@ -14,7 +14,7 @@
 
 ### 技术栈
 - **后端**：Node.js, Express.js, MySQL, Sequelize ORM, JWT, Bcrypt.js, express-validator
-- **前端**：React.js, React Router, Axios, Bootstrap, Material UI (MUI), Emotion
+- **前端**：React.js, React Router, Axios, Bootstrap
 
 ## 当前项目状态和待办任务
 
@@ -183,3 +183,5 @@ CREATE TABLE trainers (
 8. 用户权限系统已实现，不同角色访问不同的仪表板界面
 9. 次卡减次逻辑在预约签到时自动执行
 10. 未使用的表（trainer_payments, membership_products）已从数据库脚本中移除
+11. 前端使用 Bootstrap 框架而非 Material UI，文档中相关的描述已更新
+12. 项目包含数据库迁移脚本和默认管理员账户创建脚本

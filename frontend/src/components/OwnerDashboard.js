@@ -84,19 +84,8 @@ const OwnerDashboard = () => {
         status: trainerData.status || '在职' // 确保状态字段存在
       };
       
-      const result = await axios.post('/api/trainers', trainerDataToSend);
+      await axios.post('/api/trainers', trainerDataToSend);
       alert('教练添加成功！');
-
-      // 创建对应的用户账户
-      try {
-        await axios.post('/api/users', {
-          username: trainerData.phone, // 使用手机号作为用户名
-          password: '123456', // 默认密码
-          role: '普通用户' // 教练默认为普通用户角色，可根据需要调整
-        });
-      } catch (err) {
-        console.error('创建用户账户失败:', err);
-      }
 
       setShowAddTrainer(false);
       setTrainerData({ name: '', specialty: '', phone: '', hire_date: '', hourly_rate: '', status: '在职' });

@@ -7,6 +7,7 @@ const UserDashboard = () => {
   const [member, setMember] = useState(null);
   const [upcomingBookings, setUpcomingBookings] = useState([]);
   const [courses, setCourses] = useState([]);
+  const [trainers, setTrainers] = useState([]);
   const [selectedCourse, setSelectedCourse] = useState('');
   const navigate = useNavigate();
 
@@ -48,16 +49,34 @@ const UserDashboard = () => {
         }
       };
 
-      // 获取即将开始的预约
+      // 获取教练信息
+      const fetchTrainers = async () => {
+        try {
+          const response = await axios.get('/api/trainers');
+          setTrainers(response.data);
+        } catch (error) {
+          console.error('获取教练信息失败:', error);
+        }
+      };
+
+      // 获取即将开始的预约（7天内）
       const fetchUpcomingBookings = async () => {
         try {
           const response = await axios.get('/api/bookings');
-          const filteredBookings = response.data.filter(booking => {
+          const now = new Date();
+          const sevenDaysFromNow = new Date();
+          sevenDaysFromNow.setDate(now.getDate() + 7);
+          
+          // 过滤出属于当前用户的预约，并且在7天内的预约
+          const userBookings = response.data.filter(booking => {
             const bookingDate = new Date(booking.booking_date);
-            const now = new Date();
-            return booking.member_id === user.member_id && bookingDate > now && booking.status === 'booked';
+            return booking.member_id === user.member_id && 
+                   bookingDate > now && 
+                   bookingDate <= sevenDaysFromNow && 
+                   booking.status === 'booked';
           }).sort((a, b) => new Date(a.booking_date) - new Date(b.booking_date));
-          setUpcomingBookings(filteredBookings);
+          
+          setUpcomingBookings(userBookings);
         } catch (error) {
           console.error('获取预约信息失败:', error);
         }
@@ -75,6 +94,7 @@ const UserDashboard = () => {
       };
 
       fetchMember();
+      fetchTrainers();
       fetchUpcomingBookings();
       fetchCourses();
     }
@@ -104,11 +124,18 @@ const UserDashboard = () => {
       setSelectedCourse('');
       // 刷新预约列表
       const response = await axios.get('/api/bookings');
+      const now = new Date();
+      const sevenDaysFromNow = new Date();
+      sevenDaysFromNow.setDate(now.getDate() + 7);
+      
       const filteredBookings = response.data.filter(booking => {
         const bookingDate = new Date(booking.booking_date);
-        const now = new Date();
-        return booking.member_id === user.member_id && bookingDate > now && booking.status === 'booked';
+        return booking.member_id === user.member_id && 
+               bookingDate > now && 
+               bookingDate <= sevenDaysFromNow && 
+               booking.status === 'booked';
       }).sort((a, b) => new Date(a.booking_date) - new Date(b.booking_date));
+      
       setUpcomingBookings(filteredBookings);
     } catch (error) {
       console.error('预约失败:', error);
@@ -167,14 +194,19 @@ const UserDashboard = () => {
                 </tr>
               </thead>
               <tbody>
-                {upcomingBookings.map(booking => (
-                  <tr key={booking.id}>
-                    <td>{booking.course?.name || '课程信息'}</td>
-                    <td>{booking.course?.trainer?.name || '教练信息'}</td>
-                    <td>{new Date(booking.booking_date).toLocaleString()}</td>
-                    <td>{booking.status === 'booked' ? '已预约' : booking.status}</td>
-                  </tr>
-                ))}
+                {upcomingBookings.map(booking => {
+                  // 从 courses 数组中查找对应的课程和教练信息
+                  const course = courses.find(c => c.id === booking.course_id);
+                  const trainer = trainers.find(t => course && t.id === course.trainer_id);
+                  return (
+                    <tr key={booking.id}>
+                      <td>{course?.name || '课程信息'}</td>
+                      <td>{trainer?.name || '教练信息'}</td>
+                      <td>{new Date(booking.booking_date).toLocaleString()}</td>
+                      <td>{booking.status === 'booked' ? '已预约' : booking.status}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           ) : (
@@ -197,11 +229,15 @@ const UserDashboard = () => {
                   onChange={(e) => setSelectedCourse(e.target.value)}
                 >
                   <option value="">请选择课程</option>
-                  {courses.map(course => (
-                    <option key={course.id} value={course.id}>
-                      {course.name} - {course.trainer?.name || '教练'} ({new Date(course.schedule).toLocaleString()})
-                    </option>
-                  ))}
+                  {courses.map(course => {
+                    // 查找对应的教练
+                    const trainer = trainers.find(t => t.id === course.trainer_id);
+                    return (
+                      <option key={course.id} value={course.id}>
+                        {course.name} - {trainer?.name || '教练'} ({new Date(course.schedule).toLocaleString()})
+                      </option>
+                    );
+                  })}
                 </select>
               </div>
             </div>

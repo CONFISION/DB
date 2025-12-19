@@ -134,7 +134,7 @@ router.post('/', [
 router.get('/', async (req, res) => {
     try {
         const users = await User.findAll({
-            attributes: ['id', 'username', 'role', 'member_id', 'createdAt']
+            attributes: ['id', 'username', 'role', 'member_id', 'created_at']
         });
         res.json(users);
     } catch (error) {

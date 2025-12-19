@@ -1,10 +1,22 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const db = require('../config/dbConfig'); // 引入数据库配置
 
 // 首先测试数据库连接，然后再加载路由
 const app = express();
 const PORT = process.env.PORT || 3001;
+
+// 同步数据库模型
+db.authenticate()
+  .then(() => {
+    console.log('数据库连接成功');
+    // 同步所有模型
+    return db.sync();
+  })
+  .catch(err => {
+    console.error('数据库连接失败:', err);
+  });
 
 // 中间件
 app.use(cors());

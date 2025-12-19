@@ -68,10 +68,15 @@ const MemberList = () => {
     if (window.confirm('确定要删除这个会员吗？删除后将无法恢复！')) {
       try {
         // 先查找并删除关联的用户账户（如果存在）
-        const usersRes = await axios.get('http://localhost:3020/api/users');
-        const userToDelete = usersRes.data.find(u => u.member_id === id);
-        if (userToDelete) {
-          await axios.delete(`http://localhost:3020/api/users/${userToDelete.id}`);
+        try {
+          const usersRes = await axios.get('http://localhost:3020/api/users');
+          const userToDelete = usersRes.data.find(u => u.member_id === id);
+          if (userToDelete) {
+            await axios.delete(`http://localhost:3020/api/users/${userToDelete.id}`);
+          }
+        } catch (userError) {
+          // 如果用户列表获取失败，继续删除会员
+          console.warn('获取关联用户失败，继续删除会员:', userError.message);
         }
 
         // 再删除会员

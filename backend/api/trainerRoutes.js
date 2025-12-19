@@ -32,7 +32,7 @@ router.post('/', [
     body('name').notEmpty().withMessage('Name is required'),
     body('phone').isMobilePhone('zh-CN').withMessage('Valid phone number is required'),
     body('hire_date').optional().isDate().withMessage('Hire date must be a valid date'),
-    body('hourly_rate').optional().isDecimal().withMessage('Hourly rate must be a valid decimal number'),
+    body('hourly_rate').optional().isFloat({min: 0}).withMessage('Hourly rate must be a valid decimal number'),
     body('status').optional().isIn(['在职', '离职']).withMessage('Status must be either 在职 or 离职')
 ], async (req, res) => {
     const errors = validationResult(req);
@@ -51,7 +51,7 @@ router.post('/', [
 // 更新教练信息
 router.put('/:id', [
     body('hire_date').optional().isDate().withMessage('Hire date must be a valid date'),
-    body('hourly_rate').optional().isDecimal().withMessage('Hourly rate must be a valid decimal number'),
+    body('hourly_rate').optional().isFloat({min: 0}).withMessage('Hourly rate must be a valid decimal number'),
     body('status').optional().isIn(['在职', '离职']).withMessage('Status must be either 在职 or 离职')
 ], async (req, res) => {
     try {
