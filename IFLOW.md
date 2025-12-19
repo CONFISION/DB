@@ -14,8 +14,8 @@
 - **检索功能**：预约管理界面支持按会员或课程检索
 
 ### 技术栈
-- **后端**：Node.js, Express.js, MySQL, Sequelize ORM, JWT, Bcrypt.js, express-validator, cors, dotenv, axios
-- **前端**：React.js, React Router, Axios, Bootstrap, Material UI, Emotion
+- **后端**：Node.js, Express.js, MySQL, Sequelize ORM, JWT, Bcrypt.js, express-validator, cors, dotenv
+- **前端**：React.js, React Router, Axios, Bootstrap
 
 ## 当前项目状态和待办任务
 
@@ -86,7 +86,8 @@ C:\Users\Dev\Desktop\DB/
 │   │   ├── dbConfig.js      # 数据库配置
 │   │   └── models.js        # 模型配置
 │   ├── migrations/
-│   │   └── add-hire-date-to-trainers.js # 教练入职日期字段迁移脚本
+│   │   ├── add-hire-date-to-trainers.js # 教练入职日期字段迁移脚本
+│   │   └── remove-unused-tables.js      # 删除未使用表的迁移脚本
 │   ├── models/
 │   │   ├── Booking.js       # 预约模型
 │   │   ├── Course.js        # 课程模型
@@ -105,7 +106,6 @@ C:\Users\Dev\Desktop\DB/
     │   ├── Header.js
     │   ├── Home.js
     │   └── MemberList.js
-    ├── pages/
     ├── public/
     │   └── index.html
     ├── src/
@@ -124,7 +124,6 @@ C:\Users\Dev\Desktop\DB/
     │   │   └── UserDashboard.js      # 普通用户仪表板
     │   └── styles/
     │       └── App.css
-    └── utils/
 ```
 
 ## 环境配置
@@ -151,6 +150,7 @@ C:\Users\Dev\Desktop\DB/
    - 开发模式：`npm run dev`
    - 生产模式：`npm start`
    - 运行数据库迁移：`npm run migrate`
+   - 删除未使用表：`npm run remove-unused-tables`
    - 创建默认管理员：`npm run create-admin`
 
 ### 前端配置
@@ -332,8 +332,8 @@ CREATE TABLE users (
 7. 项目已包含 express-validator 用于输入验证
 8. 用户权限系统已实现，不同角色访问不同的仪表板界面
 9. 次卡减次逻辑在预约签到时自动执行
-10. 未使用的表（trainer_payments, membership_products）已从数据库脚本中移除
-11. 前端使用 Bootstrap 框架和 Material UI，提供现代化的用户界面
+10. 未使用的表（trainer_payments, membership_products）已从数据库中删除，使用迁移脚本
+11. 前端使用 Bootstrap 框架，移除了未使用的 Material UI 和 Emotion 依赖
 12. 项目包含数据库迁移脚本和默认管理员账户创建脚本
 13. BookingList.js 组件支持按会员或课程检索功能
 14. 预约签到时会自动更新会员的剩余次数（仅次卡用户）

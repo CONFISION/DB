@@ -27,39 +27,26 @@ app.use(express.urlencoded({ extended: true }));
 let memberRoutes, trainerRoutes, courseRoutes, bookingRoutes, userRoutes;
 
 // 加载路由的辅助函数
-
 function loadRoutes() {
-
   if (!memberRoutes) {
-
     memberRoutes = require('../api/memberRoutes');
-
   }
 
   if (!trainerRoutes) {
-
     trainerRoutes = require('../api/trainerRoutes');
-
   }
 
   if (!courseRoutes) {
-
     courseRoutes = require('../api/courseRoutes');
-
   }
 
   if (!bookingRoutes) {
-
     bookingRoutes = require('../api/bookingRoutes');
-
   }
   
   if (!userRoutes) {
-
     userRoutes = require('../api/userRoutes');
-
   }
-
 }
 
 // 路由中间件
